@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seat Selection - MovieRide</title>
+
+    <style>
+        body {
+            background: #101426;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #ffb703;
+        }
+
+        .screen {
+            background: white;
+            color: black;
+            padding: 12px;
+            max-width: 400px;
+            margin: 30px auto;
+            border-radius: 50%;
+        }
+
+        .seat {
+            background: #25365f;
+            color: white;
+            border: none;
+            padding: 12px;
+            margin: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .seat.selected {
+            background: #ffb703;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎬 MovieRide</h1>
+
+    <h2>{{ movie.name }}</h2>
+
+    <p>Theatre: {{ theatre }}</p>
+    <p>Show Time: {{ showtime }}</p>
+
+    <div class="screen">SCREEN</div>
+
+    <h3>Select Your Seats</h3>
+
+    <div id="seats"></div>
+
+    <p id="selected">Selected Seats: None</p>
+
+    <script>
+        const seatArea = document.getElementById("seats");
+        const selectedText = document.getElementById("selected");
+        const selectedSeats = [];
+
+        for (let i = 1; i <= 20; i++) {
+            const button = document.createElement("button");
+
+            button.className = "seat";
+            button.textContent = "S" + i;
+
+            button.onclick = function() {
+                if (selectedSeats.includes(i)) {
+                    selectedSeats.splice(selectedSeats.indexOf(i), 1);
+                    button.classList.remove("selected");
+                } else {
+                    selectedSeats.push(i);
+                    button.classList.add("selected");
+                }
+
+                selectedText.textContent =
+                    "Selected Seats: " +
+                    (selectedSeats.length
+                    ? selectedSeats.join(", ")
+                    : "None");
+            };
+
+            seatArea.appendChild(button);
+        }
+    </script>
+
+</body>
+</html>

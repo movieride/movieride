@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MovieRide - Movie & Taxi Booking</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101426;
+            color: white;
+        }
+
+        header {
+            background: #191f38;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #ffb703;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #ccc;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .btn {
+            background: #ffb703;
+            color: #111;
+            padding: 14px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .services {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding: 30px;
+        }
+
+        .card {
+            background: #202945;
+            padding: 35px;
+            border-radius: 15px;
+            width: 280px;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #ffb703;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🎬 MovieRide</h1>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#movies">Movies</a>
+            <a href="#taxi">Taxi</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+
+        <h2>Welcome to MovieRide!</h2>
+
+        <p>
+            Book Your Movie Ticket
+            And Get Your Taxi Automatically.
+        </p>
+
+        <a href="/movies">Movies</a>
+            Explore Movies
+        </a>
+
+    </section>
+
+    <section class="services" id="movies">
+
+        <div class="card">
+            <h3>🎬 Movie Booking</h3>
+            <p>
+                Choose your favourite movie
+                and book your seats easily.
+            </p>
+        </div>
+
+        <div class="card" id="taxi">
+            <h3>🚕 Automatic Taxi Booking</h3>
+            <p>
+                Get a demo taxi assignment
+                after successful movie booking.
+            </p>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 MovieRide | College Final Year Project</p>
+    </footer>
+
+</body>
+</html>

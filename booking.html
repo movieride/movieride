@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Movie - MovieRide</title>
+
+    <style>
+        body {
+            background: #101426;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 40px auto;
+            background: #202945;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1, h2 {
+            color: #ffb703;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 13px;
+            border-radius: 7px;
+            border: none;
+            font-size: 16px;
+        }
+
+        button {
+            background: #ffb703;
+            font-weight: bold;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #ffb703;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎬 MovieRide</h1>
+    <h2>Movie Booking</h2>
+
+    <h3>{{ movie.name }}</h3>
+    <p>Language: {{ movie.language }}</p>
+
+    <form action="/seats" method="POST">
+
+        <input type="hidden"
+               name="movie_id"
+               value="{{ movie.id }}">
+
+        <label>Select Theatre</label>
+
+        <select name="theatre" required>
+            <option value="">Choose Theatre</option>
+            <option value="PVR Cinemas">PVR Cinemas</option>
+            <option value="INOX Cinemas">INOX Cinemas</option>
+            <option value="KG Cinemas">KG Cinemas</option>
+            <option value="Local Cinema">Local Cinema</option>
+        </select>
+
+        <label>Select Show Time</label>
+
+        <select name="showtime" required>
+            <option value="">Choose Time</option>
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="1:00 PM">1:00 PM</option>
+            <option value="4:00 PM">4:00 PM</option>
+            <option value="7:00 PM">7:00 PM</option>
+        </select>
+
+        <button type="submit">
+            Continue to Seat Selection
+        </button>
+
+    </form>
+
+    <p><a href="/movies">← Back to Movies</a></p>
+
+</div>
+
+</body>
+</html>

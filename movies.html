@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movies | MovieRide</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .movie-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .movie-card {
+            padding-bottom: 25px;
+        }
+
+        .movie-card h2 {
+            margin-top: 18px;
+        }
+
+        .movie-info {
+            color: #d9ad55;
+            margin: 12px;
+        }
+
+        .movie-container {
+            padding: 40px 7%;
+        }
+
+        .movie-card .book-btn {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎬 MOVIERIDE</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/movies">Movies</a>
+    </nav>
+</header>
+
+<h1 class="section-title">NOW SHOWING</h1>
+
+<p style="text-align:center;color:#aaa;">
+    Discover Your Favourite Movies
+</p>
+
+<div class="movie-container">
+
+    {% for movie in movies %}
+
+    <div class="movie-card">
+
+        {% if movie.id == 1 %}
+        <img src="https://placehold.co/400x550/301020/F5D58B?text=LEO"
+             alt="Leo Movie Poster">
+
+        {% elif movie.id == 2 %}
+        <img src="https://placehold.co/400x550/172442/F5D58B?text=VIKRAM"
+             alt="Vikram Movie Poster">
+
+        {% elif movie.id == 3 %}
+        <img src="https://placehold.co/400x550/123849/F5D58B?text=AVATAR"
+             alt="Avatar Movie Poster">
+
+        {% else %}
+        <img src="https://placehold.co/400x550/402818/F5D58B?text=JAILER"
+             alt="Jailer Movie Poster">
+        {% endif %}
+
+        <h2>{{ movie.name }}</h2>
+
+        <p class="movie-info">
+            {{ movie.language }} | {{ movie.genre }}
+        </p>
+
+        <a href="/booking/{{ movie.id }}" class="book-btn">
+            BOOK TICKETS
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<footer>
+    © 2026 MovieRide | Premium Movie Experience
+</footer>
+
+</body>
+</html>
